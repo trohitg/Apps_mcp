@@ -1,0 +1,85 @@
+{
+  "id": "simple_example",
+  "name": "Simple Math Workflow",
+  "nodes": [
+    {
+      "id": "input_1",
+      "type": "input",
+      "position": {
+        "x": 250,
+        "y": 50
+      },
+      "data": {
+        "label": "Number Input",
+        "config": {
+          "inputType": "number",
+          "defaultValue": 10
+        }
+      }
+    },
+    {
+      "id": "process_1",
+      "type": "process",
+      "position": {
+        "x": 250,
+        "y": 150
+      },
+      "data": {
+        "label": "Double the Number",
+        "config": {
+          "operation": "custom",
+          "script": "output = input_data * 2",
+          "parameters": {}
+        }
+      }
+    },
+    {
+      "id": "condition_1",
+      "type": "condition",
+      "position": {
+        "x": 250,
+        "y": 250
+      },
+      "data": {
+        "label": "Check if > 15",
+        "config": {
+          "condition": "",
+          "operator": ">",
+          "value": "15"
+        }
+      }
+    },
+    {
+      "id": "output_1",
+      "type": "output",
+      "position": {
+        "x": 250,
+        "y": 350
+      },
+      "data": {
+        "label": "Console Output",
+        "config": {
+          "outputType": "console",
+          "destination": ""
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "input_1",
+      "target": "process_1"
+    },
+    {
+      "id": "e2",
+      "source": "process_1",
+      "target": "condition_1"
+    },
+    {
+      "id": "e3",
+      "source": "condition_1",
+      "target": "output_1"
+    }
+  ]
+}

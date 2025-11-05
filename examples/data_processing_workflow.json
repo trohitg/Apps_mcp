@@ -1,0 +1,105 @@
+{
+  "id": "data_processing",
+  "name": "Data Processing Workflow",
+  "nodes": [
+    {
+      "id": "input_1",
+      "type": "input",
+      "position": {
+        "x": 100,
+        "y": 50
+      },
+      "data": {
+        "label": "JSON Data Input",
+        "config": {
+          "inputType": "json",
+          "defaultValue": "[1, 2, 3, 4, 5]"
+        }
+      }
+    },
+    {
+      "id": "process_1",
+      "type": "process",
+      "position": {
+        "x": 100,
+        "y": 150
+      },
+      "data": {
+        "label": "Calculate Sum",
+        "config": {
+          "operation": "aggregate",
+          "parameters": {
+            "type": "sum"
+          }
+        }
+      }
+    },
+    {
+      "id": "process_2",
+      "type": "process",
+      "position": {
+        "x": 300,
+        "y": 150
+      },
+      "data": {
+        "label": "Calculate Average",
+        "config": {
+          "operation": "aggregate",
+          "parameters": {
+            "type": "avg"
+          }
+        }
+      }
+    },
+    {
+      "id": "output_1",
+      "type": "output",
+      "position": {
+        "x": 100,
+        "y": 250
+      },
+      "data": {
+        "label": "Sum Output",
+        "config": {
+          "outputType": "console"
+        }
+      }
+    },
+    {
+      "id": "output_2",
+      "type": "output",
+      "position": {
+        "x": 300,
+        "y": 250
+      },
+      "data": {
+        "label": "Average Output",
+        "config": {
+          "outputType": "console"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "input_1",
+      "target": "process_1"
+    },
+    {
+      "id": "e2",
+      "source": "input_1",
+      "target": "process_2"
+    },
+    {
+      "id": "e3",
+      "source": "process_1",
+      "target": "output_1"
+    },
+    {
+      "id": "e4",
+      "source": "process_2",
+      "target": "output_2"
+    }
+  ]
+}
